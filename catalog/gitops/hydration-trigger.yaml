@@ -35,9 +35,11 @@ spec:
           - |
             set -e
             gcloud source repos clone $_DEPLOYMENT_REPO .
-            (git show-branch $BRANCH_NAME &>/dev/null) && (git checkout $BRANCH_NAME) || (git checkout -b $BRANCH_NAME)
+            (git show-branch "$$BRANCH_NAME" &>/dev/null) && (git checkout "$$BRANCH_NAME") || (git checkout -b "$$BRANCH_NAME")
             git config user.email $(gcloud auth list --filter=status:ACTIVE --format='value(account)')
             mkdir -p /deployment-workspace/config
+        env:
+          - 'BRANCH_NAME=$BRANCH_NAME'
         dir: /deployment-workspace
         entrypoint: /bin/sh
         id: "Clone Deployment Repo"
@@ -73,7 +75,7 @@ spec:
           - '-c'
           - |
             set -e
-            git pull origin $BRANCH_NAME || true # Ignore errors in case branch doesn't exist
+            git pull origin "$$BRANCH_NAME" || true # Ignore errors in case branch doesn't exist
             git rm -rf /deployment-workspace/config/* --ignore-unmatch
             cp -r /hydrated-workspace/config /deployment-workspace/
             touch /deployment-workspace/config/.gitkeep
@@ -82,8 +84,10 @@ spec:
             git add -A
             git status
             if git diff --cached --exit-code; then echo "No changes"; true;
-            else git commit -m "Resources from ${COMMIT_SHA}" && git push origin $BRANCH_NAME; fi
+            else git commit -m "Resources from ${COMMIT_SHA}" && git push origin "$$BRANCH_NAME"; fi
             printf "\n\nLatest deployment repo commit SHA: $(git rev-parse HEAD)\n"
+        env:
+          - 'BRANCH_NAME=$BRANCH_NAME'
         dir: /deployment-workspace
         entrypoint: /bin/sh
         id: "Push Changes To Deployment Repo"
@@ -97,6 +101,6 @@ spec:
     "_DEPLOYMENT_REPO": "deployment-repo" # kpt-set: ${deployment-repo}
     "_SOURCE_REPO": "source-repo" # kpt-set: ${source-repo}
   triggerTemplate:
-    branchName: ".*"
+    branchName: "^[A-Za-z0-9][A-Za-z0-9._/-]*$"
     repoRef:
       name: source-repo # kpt-set: ${source-repo}

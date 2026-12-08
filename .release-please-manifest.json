@@ -3,7 +3,7 @@
   "catalog/anthos-cluster": "0.2.0",
   "catalog/bucket": "0.4.5",
   "catalog/empty": "0.3.2",
-  "catalog/gitops": "0.6.1",
+  "catalog/gitops": "0.6.2",
   "catalog/gke": "0.4.2",
   "catalog/gke-autopilot": "0.1.2",
   "catalog/hierarchy": "0.4.1",

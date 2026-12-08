@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/GoogleCloudPlatform/blueprints/compare/gitops-blueprint-v0.6.1...gitops-blueprint-v0.6.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* branch name handling in hydration-trigger.yaml ([#281](https://github.com/GoogleCloudPlatform/blueprints/issues/281)) ([fc4d488](https://github.com/GoogleCloudPlatform/blueprints/commit/fc4d488fa32b9ed96ea3d3e4d0333e14ac58639c))
+
 ## [0.6.1](https://github.com/GoogleCloudPlatform/blueprints/compare/gitops-blueprint-v0.6.0...gitops-blueprint-v0.6.1) (2023-02-21)
 
 

@@ -101,6 +101,6 @@ spec:
     "_DEPLOYMENT_REPO": "deployment-repo" # kpt-set: ${deployment-repo}
     "_SOURCE_REPO": "source-repo" # kpt-set: ${source-repo}
   triggerTemplate:
-    branchName: "^[A-Za-z0-9._/-]+$"
+    branchName: "^[A-Za-z0-9][A-Za-z0-9._/-]*$"
     repoRef:
       name: source-repo # kpt-set: ${source-repo}
